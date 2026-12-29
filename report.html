@@ -18,11 +18,31 @@ main{max-width:520px;margin:auto;padding:16px}
 input,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin:4px 0 12px;border:1px solid #8a9ab8;border-radius:6px;background:var(--card);color:var(--ink)}
 button{background:#1f4e8c;color:#fff;border:0}
 article{background:var(--card);padding:10px;border-radius:6px;margin-bottom:10px;white-space:pre-wrap}
+body{background:radial-gradient(circle at 15% 20%,#7c5cff33 0 140px,transparent 141px),radial-gradient(circle at 90% 55%,#ff8a5c33 0 170px,transparent 171px),linear-gradient(160deg,var(--bg),#16b8a633) fixed,var(--bg);min-height:100vh}
+header{background:linear-gradient(120deg,#1f4e8c,#6a3fb5,#c2477f)}
+button{background:linear-gradient(120deg,#1f4e8c,#6a3fb5)}
+article{border-inline-start:6px solid #16a596}
+article:nth-child(3n+2){border-color:#f08a3c}
+article:nth-child(3n){border-color:#8a5cf0}
+#chart{display:flex;gap:6px;height:180px;align-items:flex-end;background:var(--card);border-radius:12px;padding:10px}
+#chart div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px}
+#chart i{display:block;border-radius:6px 6px 0 0}
+footer{text-align:center;padding:16px}
+footer a{color:inherit;font-weight:bold}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand img{width:64px;height:64px;border-radius:16px}
+.brand img.me{border-radius:50%;border:3px solid #ffd84d}
+.box{background:var(--card);border-radius:12px;padding:12px;margin:12px 0}
+.badge{display:inline-block;width:47%;box-sizing:border-box;margin:1%;padding:8px;border-radius:12px;text-align:center;background:#8884;opacity:.55;vertical-align:top}
+.badge.on{opacity:1;background:linear-gradient(135deg,#ffe27a,#f2a93b);color:#14213d}
+.ask{display:block;text-align:center;text-decoration:none;color:#fff;border-radius:10px;padding:12px;margin:8px 0;background:linear-gradient(90deg,#833ab4,#e1306c,#f77737)}
 </style>
 </head>
 <body>
-<header><h1>فرنیان همراه تحصیلی</h1>مشاور تحصیلی و کنکور: امیرحسین فرنیان</header>
+<header><div class="brand"><img src="icon-192.png" alt="لوگوی فرنیان"><div><h1>فرنیان همراه تحصیلی</h1>مشاور تحصیلی و کنکور: امیرحسین فرنیان</div><img class="me" src="data:image/jpeg;base64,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" alt="امیرحسین فرنیان"></div></header>
 <main>
+<div class="box" id="tip"></div>
+<div class="box">⏱ تایمر مطالعه: <b id="clock">۰۰:۰۰</b><button id="timer">شروع مطالعه</button></div>
 <label>نام و نام خانوادگی<input id="name"></label>
 <label>ساعت مطالعهٔ امروز<input id="hours" type="number" inputmode="decimal" min="0" max="24" step="0.5"></label>
 <label>درس‌هایی که خواندم<textarea id="lessons" rows="2"></textarea></label>
@@ -30,24 +50,124 @@ article{background:var(--card);padding:10px;border-radius:6px;margin-bottom:10px
 <label>توضیح برای مشاور<textarea id="note" rows="2"></textarea></label>
 <button id="send">ذخیره و ارسال برای مشاور</button>
 <p id="msg" role="status"></p>
+<h2>نمودار مطالعهٔ ۷ روز اخیر</h2>
+<div id="chart"></div>
+<p id="trend"></p>
+<h2>دستاوردها و جایزه‌ها</h2>
+<div class="box" id="stats"></div>
+<div id="badges"></div>
+<button id="card">ساخت و انتشار کارت دستاورد</button>
+<button id="invite">معرفی اپ به دوست</button>
+<a class="ask" href="https://ig.me/m/amirh_farnian">سؤال داری؟ در اینستاگرام از مشاور بپرس</a>
+<div class="box"><label>تاریخ کنکور من<input id="exam" type="date"></label><b id="count"></b></div>
 <h2>گزارش‌های قبلی</h2>
 <div id="list"></div>
 </main>
+<footer>مشاوره: <a href="tel:+989929712421" dir="ltr">۰۹۹۲۹۷۱۲۴۲۱</a> و <a href="tel:+989013948672" dir="ltr">۰۹۰۱۳۹۴۸۶۷۲</a><br>اینستاگرام: <a href="https://instagram.com/amirh_farnian" dir="ltr">@amirh_farnian</a></footer>
 <script>
 const $=id=>document.getElementById(id);
 let items=[];
 try{items=JSON.parse(localStorage.getItem('reports'))||[];$('name').value=localStorage.getItem('name')||''}catch(e){}
-function show(){$('list').textContent='';items.forEach(t=>{const a=document.createElement('article');a.textContent=t;$('list').append(a)})}
+function chart(){
+ const box=$('chart'),colors=['#e5567a','#f08a3c','#e0b000','#3aa85a','#16a596','#3b82d6','#8a5cf0'],fa=n=>n.toLocaleString('fa-IR'),got=[];
+ box.textContent='';
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const t=items.find(x=>x.split('\n')[0]==='گزارش '+d.toLocaleDateString('fa-IR'));const h=t?parseFloat((t.match(/ساعت مطالعه: ([\d.]+)/)||[])[1])||0:null;if(h!==null)got.push(h);return{d,h}});
+ const max=Math.max(1,...got);
+ days.forEach(({d,h},i)=>{const c=document.createElement('div'),v=document.createElement('span'),b=document.createElement('i'),l=document.createElement('span');
+  v.textContent=h===null?'-':fa(h);b.style.height=((h||0)/max*65)+'%';b.style.background=colors[i];l.textContent=d.toLocaleDateString('fa-IR',{weekday:'narrow'});c.append(v,b,l);box.append(c)});
+ const n=got.length,diff=n>1?got[n-1]-got[n-2]:0;
+ $('trend').textContent=n<2?'بعد از ثبت دو روز، پیشرفتت اینجا دیده می‌شود.':diff>0?`پیشرفت: ${fa(diff)} ساعت بیشتر از ثبت قبلی 👏`:diff<0?`${fa(-diff)} ساعت کمتر از ثبت قبلی. فردا جبرانش کن 💪`:'مثل ثبت قبلی بود.';
+}
+function show(){chart();awards();$('list').textContent='';items.forEach(t=>{const a=document.createElement('article');a.textContent=t;$('list').append(a)})}
 $('send').onclick=async()=>{
  if(!$('name').value.trim()||!$('hours').value){$('msg').textContent='نام و ساعت مطالعه را بنویسید.';return}
  const t=`گزارش ${new Date().toLocaleDateString('fa-IR')}\nنام: ${$('name').value}\nساعت مطالعه: ${$('hours').value}\nدرس‌ها: ${$('lessons').value}\nتعداد تست: ${$('tests').value}\nتوضیح: ${$('note').value}`;
- items.unshift(t);items=items.slice(0,60);show();
+ items.unshift(t);items=items.slice(0,400);show();
  try{localStorage.setItem('reports',JSON.stringify(items));localStorage.setItem('name',$('name').value)}catch(e){}
  try{if(navigator.share){await navigator.share({text:t});$('msg').textContent='ذخیره شد.'}else{await navigator.clipboard.writeText(t);$('msg').textContent='ذخیره و کپی شد؛ برای مشاور بفرستید.'}}
  catch(e){$('msg').textContent='ذخیره شد، ولی ارسال نشد.'}
 };
+const fn=n=>n.toLocaleString('fa-IR'),store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let stats={streak:0,best:0,week:0,max:0};
+function awards(){
+ const map={};items.forEach(x=>{const k=x.split('\n')[0].replace('گزارش ','');if(!(k in map))map[k]=parseFloat((x.match(/ساعت مطالعه: ([\d.]+)/)||[])[1])||0});
+ let run=0,best=0,streak=0,week=0;
+ for(let i=399;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const h=map[d.toLocaleDateString('fa-IR')]||0;
+  if(h>0){run++;best=Math.max(best,run)}else if(i>0)run=0;if(i<7)week+=h}
+ streak=run;const max=Math.max(0,...Object.values(map));stats={streak,best,week,max};
+ $('stats').textContent=`🔥 زنجیرهٔ فعلی: ${fn(streak)} روز | 🏆 رکورد: ${fn(best)} روز | این هفته: ${fn(week)} ساعت | بهترین روز: ${fn(max)} ساعت`;
+ $('badges').textContent='';
+ [['🌱','شروع قدرتمند','۳ روز پشت سر هم',best>=3],['🔥','حفظ رکورد','۷ روز پشت سر هم',best>=7],['🚀','رکوردشکن','۱۴ روز پشت سر هم',best>=14],['👑','کارت طلایی','۳۰ روز پشت سر هم',best>=30],['📚','هفتهٔ پربار','۴۰ ساعت در ۷ روز',week>=40],['🎁','جایزهٔ ویژه','۱۲ ساعت یا بیشتر در یک روز',max>=12]].forEach(([i,t,c,on])=>{const e=document.createElement('div');e.className='badge'+(on?' on':'');e.textContent=`${on?i:'🔒'} ${t} (${c})`;$('badges').append(e)});
+}
+const tips=['قبل از شروع، هدف امروزت را روی کاغذ بنویس.','بعد از هر ۵۰ دقیقه، ۱۰ دقیقه استراحت کن.','خواب کافی بخشی از برنامهٔ کنکور است.','مرور کوتاهِ همان روز، فراموشی را کم می‌کند.','تست‌های غلط را علامت بزن و آخر هفته دوباره حل کن.','گوشی را هنگام مطالعه در اتاق دیگری بگذار.','خودت را فقط با دیروزِ خودت مقایسه کن.'];
+$('tip').textContent='💡 نکتهٔ روز: '+tips[Math.floor(Date.now()/864e5)%tips.length];
+let start=+store('start')||0;
+function tick(){const m=start?Math.floor((Date.now()-start)/1000):0;$('clock').textContent=[Math.floor(m/3600),Math.floor(m/60)%60,m%60].map(n=>fn(n).padStart(2,'۰')).join(':');$('timer').textContent=start?'پایان و ثبت زمان':'شروع مطالعه'}
+setInterval(tick,1000);tick();
+$('timer').onclick=()=>{if(start){const h=Math.min(24,(+$('hours').value||0)+(Date.now()-start)/36e5);$('hours').value=Math.round(h*100)/100;start=0;$('msg').textContent='زمان اضافه شد؛ دکمهٔ «ذخیره» را بزن.'}else start=Date.now();store('start',start);tick()};
+const left=()=>{const v=$('exam').value;const n=v?Math.ceil((new Date(v+'T00:00')-Date.now())/864e5):null;$('count').textContent=n===null?'':n>0?`${fn(n)} روز تا کنکور`:'موفق باشی!'};
+$('exam').value=store('exam')||'';left();$('exam').onchange=()=>{store('exam',$('exam').value);left()};
+const url=location.href.split('?')[0],logo=new Image();logo.src='icon-512.png';
+$('invite').onclick=async()=>{const text='با «فرنیان همراه تحصیلی» ساعت مطالعه‌ات را ثبت کن: '+url;try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('msg').textContent='لینک کپی شد.'}}catch(e){}};
+$('card').onclick=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#04103a';x.fillRect(0,0,1080,1350);if(logo.complete&&logo.naturalWidth)x.drawImage(logo,290,60,500,500);x.textAlign='center';x.direction='rtl';x.fillStyle='#ffd25a';
+ [['دستاورد من',660,70],[`${fn(stats.week)} ساعت مطالعه در ۷ روز`,790,62],[`زنجیره: ${fn(stats.streak)} روز پشت سر هم`,900,52],[`رکورد من: ${fn(stats.best)} روز`,990,52],['مشاور: امیرحسین فرنیان',1180,48],['@amirh_farnian',1260,44]].forEach(([t,y,z])=>{x.font=`bold ${z}px Tahoma,sans-serif`;x.fillText(t,540,y)});
+ c.toBlob(async b=>{const f=new File([b],'farnian-card.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}catch(e){}})};
 show();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+<style>
+.card{background:var(--card);border-radius:12px;padding:12px;margin:12px 0;text-align:center}
+.badge{display:inline-block;width:42%;margin:4px;padding:8px;border-radius:12px;background:#8883;opacity:.55;vertical-align:top}
+.badge.on{opacity:1;color:#3a2a00;background:linear-gradient(135deg,#ffe680,#f5b301)}
+.ig{display:block;text-align:center;padding:10px;border-radius:8px;color:#fff;text-decoration:none;background:linear-gradient(120deg,#8a3ab9,#e95950,#fcaf45)}
+</style>
+<script>
+(()=>{
+const make=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d},fa=n=>n.toLocaleString('fa-IR');
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const main=document.querySelector('main');
+const top=make(`<div class="card"><b id="count"></b><label>تاریخ کنکورت (طبق اعلام سازمان سنجش)<input id="exam" type="date"></label></div>
+<div class="card" id="tip"></div>
+<div class="card"><b id="clock">تایمر مطالعه</b><button id="timer">شروع</button></div>`);
+main.prepend(top);
+main.append(make(`<h2>دستاوردها 🏆</h2><div class="card"><p id="streak"></p><div id="badges"></div><small>رکورد ارزشمند است، ولی خواب و استراحت را فدایش نکن.</small></div>
+<button id="story">📸 کارت دستاورد برای استوری</button><button id="invite">🤝 معرفی اپ به دوست</button>
+<a class="ig" href="https://ig.me/m/amirh_farnian" target="_blank" rel="noopener">💬 سؤال شخصی داری؟ در اینستاگرام بپرس</a>`));
+const hoursOn=d=>{const t=items.find(x=>x.split('\n')[0]==='گزارش '+d.toLocaleDateString('fa-IR'));return t?parseFloat((t.match(/ساعت مطالعه: ([\d.]+)/)||[])[1])||0:null};
+const ago=i=>{const d=new Date();d.setDate(d.getDate()-i);return d};
+let streak=0,week=0;
+function awards(){
+ let i=hoursOn(ago(0))>0?0:1;streak=0;while(hoursOn(ago(i))>0){streak++;i++}
+ week=0;let most=+get('most')||0;for(let k=0;k<60;k++){const h=hoursOn(ago(k))||0;if(k<7)week+=h;most=Math.max(most,h)}
+ const best=Math.max(streak,+get('best')||0);put('best',best);put('most',most);
+ $('streak').textContent=`🔥 زنجیرهٔ فعلی: ${fa(streak)} روز | رکورد: ${fa(best)} روز | بیشترین مطالعه: ${fa(most)} ساعت`;
+ $('badges').innerHTML=[[best>=3,'🥉 شروع قدرتمند','۳ روز پشت سر هم'],[best>=7,'🥇 کارت طلایی','۷ روز پشت سر هم'],[best>=14,'💎 کارت الماس','۱۴ روز پشت سر هم'],[best>=30,'👑 قهرمان ماه','۳۰ روز پشت سر هم'],[most>=8,'⭐ روز پرتلاش','۸ ساعت در یک روز'],[most>=12,'🚀 جایزهٔ ابرتلاش','۱۲ ساعت در یک روز']].map(([on,a,b])=>`<div class="badge${on?' on':''}"><b>${a}</b><br>${on?'دریافت شد':b}</div>`).join('');
+}
+const old=show;show=()=>{old();awards()};awards();
+const today=hoursOn(new Date());if(today!==null)$('hours').value=today;
+const tips=['سخت‌ترین درس را وقتی بخوان که سرحال‌تری.','بعد از هر ۵۰ دقیقه، ۱۰ دقیقه استراحت کن.','مرور کوتاه امروز، فراموشی فردا را کم می‌کند.','غلط‌های تست را یادداشت و دوباره حل کن.','گوشی را موقع مطالعه بیرون از اتاق بگذار.','خودت را با دیروزِ خودت مقایسه کن.','خواب کافی بخشی از برنامهٔ درسی است.'];
+$('tip').textContent='💡 نکتهٔ روز: '+tips[Math.floor(Date.now()/864e5)%tips.length];
+const count=()=>{const v=$('exam').value;if(!v){$('count').textContent='⏳ شمارش معکوس کنکور';return}const n=Math.ceil((new Date(v+'T00:00')-Date.now())/864e5);$('count').textContent=n>0?`⏳ ${fa(n)} روز تا کنکور`:'موفق باشی 🌟'};
+$('exam').value=get('exam')||'';$('exam').onchange=()=>{put('exam',$('exam').value);count()};count();
+let start=+get('start')||0;
+const tick=()=>{if(!start)return;const s=Math.floor((Date.now()-start)/1000);$('clock').textContent=[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':');$('timer').textContent='پایان و افزودن به ساعت مطالعه'};
+setInterval(tick,1000);tick();
+$('timer').onclick=()=>{if(!start){start=Date.now();put('start',start);tick();return}
+ const h=Math.min(4,(Date.now()-start)/36e5);start=0;put('start',0);$('hours').value=Math.round(((+$('hours').value||0)+h)*100)/100;
+ $('clock').textContent='اضافه شد؛ «ذخیره و ارسال» را بزن.';$('timer').textContent='شروع'};
+$('invite').onclick=async()=>{const url=location.href.split(/[?#]/)[0];try{if(navigator.share)await navigator.share({text:'فرنیان همراه تحصیلی را نصب کن:',url});else{await navigator.clipboard.writeText(url);alert('لینک کپی شد.')}}catch(e){}};
+const logo=new Image();logo.src='icon-512.png';
+$('story').onclick=async()=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#04103d');g.addColorStop(1,'#3b1d6e');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ try{x.drawImage(logo,290,180,500,500)}catch(e){}
+ x.textAlign='center';x.direction='rtl';x.fillStyle='#ffd25a';x.font='bold 80px Tahoma';x.fillText('دستاورد این هفتهٔ من',540,880);
+ x.font='bold 150px Tahoma';x.fillText(fa(Math.round(week*10)/10)+' ساعت',540,1110);
+ x.fillStyle='#fff';x.font='60px Tahoma';x.fillText(`🔥 ${fa(streak)} روز پشت سر هم`,540,1300);if(streak>=7)x.fillText('🥇 کارت طلایی',540,1420);
+ x.fillText('@amirh_farnian',540,1740);
+ c.toBlob(async b=>{const f=new File([b],'farnian-card.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}})};
+})();
 </script>
 </body>
 </html>
