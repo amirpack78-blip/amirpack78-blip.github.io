@@ -1,0 +1,9 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>پنل مشاور</title>
+<style>:root{color-scheme:light dark}body{font:17px/1.9 Tahoma,sans-serif;max-width:600px;margin:auto;padding:16px}input,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin:4px 0}article{border:1px solid #8886;border-radius:8px;padding:10px;margin:8px 0;white-space:pre-wrap}</style></head><body>
+<h1>پنل مشاور</h1><input id="p" type="password" placeholder="رمز عبور"><button id="b">دیدن گزارش‌ها</button><p id="m"></p><div id="l"></div>
+<script>
+const API=''; // نشانی Apps Script
+b.onclick=async()=>{if(!API){m.textContent='پنل هنوز به سرور وصل نشده است.';return}m.textContent='در حال دریافت…';l.textContent='';
+try{const j=await(await fetch(API,{method:'POST',body:JSON.stringify({action:'list',pass:p.value})})).json();if(!j.ok){m.textContent='رمز نادرست است.';return}
+m.textContent=j.rows.length+' گزارش';j.rows.reverse().forEach(r=>{const a=document.createElement('article');a.textContent=`${new Date(r[0]).toLocaleString('fa-IR')}\nنام: ${r[1]}\nساعت: ${r[2]}\n${r[3]}\nتست: ${r[4]}\nتوضیح: ${r[5]}`;l.append(a)})}catch(e){m.textContent='اتصال برقرار نشد.'}};
+</script></body></html>
