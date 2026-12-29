@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فرنیان همراه تحصیلی</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="فرنیان همراه تحصیلی">
+<meta name="theme-color" content="#1f4e8c">
+<style>
+:root{--bg:#f3f6fb;--ink:#14213d;--card:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1728;--ink:#e8eefb;--card:#18233a;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 Tahoma,sans-serif}
+header{background:#1f4e8c;color:#fff;padding:16px;border-bottom:8px solid #ffd84d}
+header h1{margin:0;font-size:1.3rem}
+main{max-width:520px;margin:auto;padding:16px}
+input,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin:4px 0 12px;border:1px solid #8a9ab8;border-radius:6px;background:var(--card);color:var(--ink)}
+button{background:#1f4e8c;color:#fff;border:0}
+article{background:var(--card);padding:10px;border-radius:6px;margin-bottom:10px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><h1>فرنیان همراه تحصیلی</h1>مشاور تحصیلی و کنکور: امیرحسین فرنیان</header>
+<main>
+<label>نام و نام خانوادگی<input id="name"></label>
+<label>ساعت مطالعهٔ امروز<input id="hours" type="number" inputmode="decimal" min="0" max="24" step="0.5"></label>
+<label>درس‌هایی که خواندم<textarea id="lessons" rows="2"></textarea></label>
+<label>تعداد تست<input id="tests" type="number" inputmode="numeric" min="0"></label>
+<label>توضیح برای مشاور<textarea id="note" rows="2"></textarea></label>
+<button id="send">ذخیره و ارسال برای مشاور</button>
+<p id="msg" role="status"></p>
+<h2>گزارش‌های قبلی</h2>
+<div id="list"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let items=[];
+try{items=JSON.parse(localStorage.getItem('reports'))||[];$('name').value=localStorage.getItem('name')||''}catch(e){}
+function show(){$('list').textContent='';items.forEach(t=>{const a=document.createElement('article');a.textContent=t;$('list').append(a)})}
+$('send').onclick=async()=>{
+ if(!$('name').value.trim()||!$('hours').value){$('msg').textContent='نام و ساعت مطالعه را بنویسید.';return}
+ const t=`گزارش ${new Date().toLocaleDateString('fa-IR')}\nنام: ${$('name').value}\nساعت مطالعه: ${$('hours').value}\nدرس‌ها: ${$('lessons').value}\nتعداد تست: ${$('tests').value}\nتوضیح: ${$('note').value}`;
+ items.unshift(t);items=items.slice(0,60);show();
+ try{localStorage.setItem('reports',JSON.stringify(items));localStorage.setItem('name',$('name').value)}catch(e){}
+ try{if(navigator.share){await navigator.share({text:t});$('msg').textContent='ذخیره شد.'}else{await navigator.clipboard.writeText(t);$('msg').textContent='ذخیره و کپی شد؛ برای مشاور بفرستید.'}}
+ catch(e){$('msg').textContent='ذخیره شد، ولی ارسال نشد.'}
+};
+show();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
