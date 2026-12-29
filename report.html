@@ -51,6 +51,8 @@ footer a{color:inherit;font-weight:bold}
 <label>توضیح برای مشاور<textarea id="note" rows="2"></textarea></label>
 <button id="send">ذخیره و ارسال برای مشاور</button>
 <p id="msg" role="status"></p>
+<a class="ask" id="remind" target="_blank" rel="noopener">🔔 یادآور هر شب ساعت ۱۰</a>
+<small>در تقویمی که باز می‌شود، «ذخیره» را بزن.</small>
 <h2>نمودار ۷ روز اخیر</h2><div id="chart"></div><p id="trend"></p>
 <h2>دستاوردها و جایزه‌ها</h2><div class="box" id="stats"></div><div id="badges"></div>
 <small>رکورد ارزشمند است، ولی خواب و استراحت را فدایش نکن.</small>
@@ -59,14 +61,14 @@ footer a{color:inherit;font-weight:bold}
 <a class="ask" href="https://ig.me/m/amirh_farnian">سؤال داری؟ در اینستاگرام از مشاور بپرس</a>
 <h2>گزارش‌های قبلی</h2><div id="list"></div>
 </main>
-<footer>مشاوره: <a href="tel:+989929712421" dir="ltr">۰۹۹۲۹۷۱۲۴۲۱</a> و <a href="tel:+989013948672" dir="ltr">۰۹۰۱۳۹۴۸۶۷۲</a><br>اینستاگرام: <a href="https://instagram.com/amirh_farnian" dir="ltr">@amirh_farnian</a><br><a href="admin.html">ورود مشاور</a></footer>
+<footer>نسخهٔ ۷<br>مشاوره: <a href="tel:+989929712421" dir="ltr">۰۹۹۲۹۷۱۲۴۲۱</a> و <a href="tel:+989013948672" dir="ltr">۰۹۰۱۳۹۴۸۶۷۲</a><br>اینستاگرام: <a href="https://instagram.com/amirh_farnian" dir="ltr">@amirh_farnian</a><br><a href="admin.html">ورود مشاور</a></footer>
 <script>
 const API=''; // نشانی Apps Script
 const $=id=>document.getElementById(id),fa=n=>n.toLocaleString('fa-IR');
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 let items=[];try{items=JSON.parse(store('reports'))||[]}catch(e){}
 $('name').value=store('name')||'';
-['اول','دوم','سوم','چهارم'].forEach(n=>{const d=document.createElement('div');d.className='box';
+['اول','دوم','سوم','چهارم','پنجم','ششم','هفتم'].forEach(n=>{const d=document.createElement('div');d.className='box';
  d.innerHTML=`<label><input type="checkbox" style="width:auto"> پارت ${n}</label><div hidden><input placeholder="نام درس (مثلاً ریاضی)"><input placeholder="مبحث و توضیح"></div>`;
  const c=d.querySelector('input'),f=d.querySelector('div');c.onchange=()=>f.hidden=!c.checked;d.dataset.n=n;$('parts').append(d)});
 const parts=()=>[...$('parts').children].filter(d=>d.querySelector('input').checked).map(d=>{const [,a,b]=d.querySelectorAll('input');return `پارت ${d.dataset.n}: ${a.value.trim()} ${b.value.trim()}`}).join('\n');
@@ -111,6 +113,8 @@ $('invite').onclick=async()=>{const text='با «فرنیان همراه تحص�
 $('card').onclick=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#04103a';x.fillRect(0,0,1080,1350);if(logo.complete&&logo.naturalWidth)x.drawImage(logo,290,60,500,500);x.textAlign='center';x.direction='rtl';x.fillStyle='#ffd25a';
  [['دستاورد من',660,70],[`${fa(st.week)} ساعت مطالعه در ۷ روز`,790,62],[`زنجیره: ${fa(st.streak)} روز`,900,52],[`رکورد من: ${fa(st.best)} روز`,990,52],['مشاور: امیرحسین فرنیان',1180,48],['@amirh_farnian',1260,44]].forEach(([t,y,z])=>{x.font=`bold ${z}px Tahoma,sans-serif`;x.fillText(t,540,y)});
  c.toBlob(async b=>{const f=new File([b],'farnian-card.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}catch(e){}})};
+const ymd=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tehran'}).replace(/-/g,'');
+$('remind').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'گزارشت یادت نره! برایم ارسالش کن',details:'ثبت گزارش: '+url,dates:ymd+'T220000/'+ymd+'T221500',ctz:'Asia/Tehran',recur:'RRULE:FREQ=DAILY'});
 show();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
