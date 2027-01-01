@@ -59,7 +59,12 @@ footer a{color:inherit;font-weight:bold}
 <small>رکورد ارزشمند است، ولی خواب و استراحت را فدایش نکن.</small>
 <button id="card">ساخت و انتشار کارت دستاورد</button>
 <button id="invite">معرفی اپ به دوست</button>
+<h2>کانال و نمونه سؤال</h2>
+<a class="ask" style="background:#1b87c9" id="tg">📚 کانال تلگرام ما: نمونه سؤال، جزوه، خلاصه و ویدیو</a>
+<div id="exams"></div>
 <h2>ارتباط با مشاور</h2>
+<a class="ask" style="background:#229ed9" href="https://t.me/amirh_farnian">پیام در تلگرام</a>
+<a class="ask" style="background:#0f9d8a" id="bale">پیام در بله</a>
 <a class="ask" href="https://ig.me/m/amirh_farnian">پیام در اینستاگرام</a>
 <a class="ask" style="background:#128c4a" href="https://wa.me/989929712421">پیام در واتساپ</a>
 <a class="ask" style="background:#1f4e8c" href="sms:+989929712421">ارسال پیامک</a>
@@ -78,7 +83,7 @@ footer a{color:inherit;font-weight:bold}
 <details class="box"><summary><b>تحلیل آزمون و تست</b></summary><p>برای هر غلط یا نزده علت را بنویس: بلد نبودن، بی‌دقتی یا کمبود وقت. آخر هفته همان تست‌ها را دوباره حل کن.</p></details>
 <h2>گزارش‌های قبلی</h2><div id="list"></div>
 </main>
-<footer>نسخهٔ ۱۰<br>مشاوره: <a href="tel:+989929712421" dir="ltr">۰۹۹۲۹۷۱۲۴۲۱</a> و <a href="tel:+989013948672" dir="ltr">۰۹۰۱۳۹۴۸۶۷۲</a><br>اینستاگرام: <a href="https://instagram.com/amirh_farnian" dir="ltr">@amirh_farnian</a><br><a href="admin.html">ورود مشاور</a></footer>
+<footer>نسخهٔ ۱۲<br>مشاوره: <a href="tel:+989929712421" dir="ltr">۰۹۹۲۹۷۱۲۴۲۱</a> و <a href="tel:+989013948672" dir="ltr">۰۹۰۱۳۹۴۸۶۷۲</a><br>اینستاگرام: <a href="https://instagram.com/amirh_farnian" dir="ltr">@amirh_farnian</a><br><a href="admin.html">ورود مشاور</a></footer>
 <script>
 const API=''; // نشانی Apps Script
 const $=id=>document.getElementById(id),fa=n=>n.toLocaleString('fa-IR');
@@ -140,6 +145,13 @@ try{const c=JSON.parse(store('pics'));if(c&&c.length)pics=c}catch(e){}
 $('photo').onclick=()=>location.href=$('photo').src;
 go(0);
 fetch('https://api.github.com/repos/amirpack78-blip/amirpack78-blip.github.io/contents/').then(r=>r.ok?r.json():Promise.reject()).then(f=>{pics=f.map(x=>x.name).filter(n=>/\.(jpe?g|png|webp)$/i.test(n)&&!/^(icon-|screenshot)/i.test(n));store('pics',JSON.stringify(pics));if(!pics.length){$('photo').hidden=true;$('slide').textContent='عکس قبولی‌ها به‌زودی'}go(0)}).catch(()=>{});
+const TELEGRAM='https://t.me/farnian_academy',BALE='https://ble.ir/amir_farnian'; // لینک کانال تلگرام و لینک بله
+[['tg',TELEGRAM],['bale',BALE]].forEach(([id,l])=>{if(l)$(id).href=l;else $(id).onclick=()=>alert('به‌زودی فعال می‌شود.')});
+const common=['فارسی ۳','عربی ۳','دین و زندگی ۳','زبان انگلیسی ۳','سلامت و بهداشت'];
+[['ریاضی',['حسابان ۲','هندسه ۳','ریاضیات گسسته','فیزیک ۳','شیمی ۳']],['تجربی',['زیست‌شناسی ۳','ریاضی ۳','فیزیک ۳','شیمی ۳']],['انسانی',['ریاضی و آمار ۳','علوم و فنون ادبی ۳','تاریخ ۳','جغرافیا ۳','جامعه‌شناسی ۳','فلسفه دوازدهم','عربی تخصصی ۳']]].forEach(([field,list])=>{
+ const d=document.createElement('details');d.className='box';const t=document.createElement('summary');t.textContent='📝 نمونه سؤال دوازدهم '+field;d.append(t);
+ [...new Set([...list,...common])].forEach(n=>{const a=document.createElement('a');a.className='ask';a.target='_blank';a.rel='noopener';a.textContent=n;a.href='https://www.google.com/search?q='+encodeURIComponent(`نمونه سوال امتحان نهایی ${n} دوازدهم ${field} با پاسخ pdf`);d.append(a)});
+ $('exams').append(d)});
 show();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
